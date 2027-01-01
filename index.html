@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>THE THIRD VOW — a delver's prototype</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<main id="app">
+
+  <!-- TITLE -->
+  <section id="screen-title" class="screen active">
+    <div class="bg" style="background-image:url('img/bg-town.png')"></div>
+    <div class="vignette"></div>
+    <div class="title-wrap">
+      <h1>THE THIRD VOW</h1>
+      <p class="tag">Veyra, the Vowed Land — three cuts, one chance.</p>
+      <p class="sub">Every soul carries a Vowstone with three empty cuts. You cut the vows yourself, whenever you choose — and a cut is never taken back.</p>
+      <button id="btn-rite" class="big">TAKE THE RITE</button>
+      <p class="tiny">a prototype · the Board's tier list is wrong about four trees</p>
+    </div>
+    <canvas id="dust"></canvas>
+  </section>
+
+  <!-- RITE -->
+  <section id="screen-rite" class="screen">
+    <div class="bg dark" style="background-image:url('img/bg-town.png')"></div>
+    <div class="vignette"></div>
+    <header class="rite-head">
+      <h2>THE RITE OF VOWS</h2>
+      <p>Three empty cuts. Choose the skill trees you will cut into your stone — <b>you may leave a slot empty and hold it for later.</b></p>
+      <div id="slots"></div>
+      <div class="rite-actions">
+        <button id="btn-delve" class="big" disabled>ENTER THE ROAD →</button>
+        <button id="btn-clear" class="ghost">clear cuts</button>
+      </div>
+      <p class="warn" id="rite-warn"></p>
+    </header>
+    <div id="cards"></div>
+  </section>
+
+  <!-- DELVE -->
+  <section id="screen-delve" class="screen">
+    <div class="bg dark" style="background-image:url('img/bg-town.png')"></div>
+    <div class="vignette"></div>
+    <div class="delve-wrap">
+      <div class="enemy-col">
+        <div class="encounter" id="enc-name">THE HOLLOWED</div>
+        <div class="enemy-art"><img id="enemy-img" src="img/hollowed.png" alt="enemy"/></div>
+        <div class="barrow"><div class="bar"><div id="enemy-hpbar" class="fill"></div></div><span id="enemy-hp"></span></div>
+        <div class="enemy-blurb" id="enemy-blurb"></div>
+      </div>
+      <div class="player-col">
+        <div class="player-row">
+          <img class="portrait" src="img/delver.png" alt="delver"/>
+          <div class="pstats">
+            <div class="pname">YOU · <span id="pvow-name">the Vowbound</span></div>
+            <div class="barrow"><div class="bar"><div id="player-hpbar" class="fill green"></div></div><span id="player-hp"></span></div>
+            <div class="callus" id="callus-line"></div>
+          </div>
+        </div>
+        <div id="actions"></div>
+        <div id="log"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VICTORY / NG+ -->
+  <section id="screen-turn" class="screen">
+    <div class="bg" style="background-image:url('img/bg-town.png')"></div>
+    <div class="vignette"></div>
+    <div class="title-wrap">
+      <h1 id="turn-h">THE WORLD TURNS</h1>
+      <p class="tag" id="turn-tag"></p>
+      <div id="turn-choices"></div>
+    </div>
+  </section>
+
+</main>
+<script src="game.js"></script>
+</body>
+</html>
