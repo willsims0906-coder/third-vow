@@ -37,7 +37,11 @@ const TREES = [
 const T = Object.fromEntries(TREES.map(t => [t.id, t]));
 
 const ENCOUNTERS = [
-  { id:'hollowed', name:'THE HOLLOWED', img:'img/hollowed.png', hp:60, dmg:7,
+  { id:'goblin', name:'GOBLIN SCOUT', img:'img/goblin.png', hp:28, dmg:4,
+    blurb:'A scavenger of the green road — quick, mean, and laughing.' },
+  { id:'orc', name:'ORC RAIDER', img:'img/orc.png', hp:50, dmg:7,
+    blurb:'Big, tusked, and carrying somebody else\'s door as a shield.' },
+  { id:'hollowed', name:'THE HOLLOWED', img:'img/hollowed.png', hp:65, dmg:8,
     blurb:'A man-shaped husk. His name was taken and the shape kept walking.' },
   { id:'margin', name:'THE MARGIN', img:'img/margin.png', hp:90, dmg:10,
     blurb:'Herald of the Unsigned. He edits names out of books — and now he is looking at yours.' },
@@ -333,8 +337,8 @@ function enemyTurn(){
 
 function winEncounter(){
   if (enc < ENCOUNTERS.length-1){
-    log(`<span class="hl">${E.name} falls.</span> You catch your breath (+30 HP).`);
-    P.hp = Math.min(P.maxHp, P.hp + 30);
+    log(`<span class="hl">${E.name} falls.</span> You catch your breath (+40 HP).`);
+    P.hp = Math.min(P.maxHp, P.hp + 40);
     enc++;
     setTimeout(() => { startEncounter(); }, 700);
   } else {
