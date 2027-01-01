@@ -1,0 +1,18 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch({ args: ['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'] });
+const page = await browser.newPage({ viewport: { width: 1200, height: 800 } });
+const errs = [];
+page.on('pageerror', e => errs.push(e.message));
+await page.goto('http://localhost:8123/', { waitUntil: 'networkidle' });
+await page.click('#btn-rite'); await page.waitForTimeout(200);
+for (let i = 0; i < 3; i++) await page.locator('.card').nth(i).click();
+await page.click('#btn-delve'); await page.waitForTimeout(600);
+const b = await page.evaluate(() => { const s = window.__arpgState(); return { x: Math.round(s.p.x), cd: s.dodgeCd }; });
+await page.keyboard.press('ShiftLeft');
+await page.waitForTimeout(120);
+const a = await page.evaluate(() => { const s = window.__arpgState(); return { x: Math.round(s.p.x), cd: +s.dodgeCd.toFixed(2), evade: +s.evade.toFixed(2) }; });
+console.log('before:', JSON.stringify(b), 'after Shift:', JSON.stringify(a));
+await page.waitForTimeout(1200);
+const c = await page.evaluate(() => +window.__arpgState().dodgeCd.toFixed(2));
+console.log('cooldown after 1.2s:', c, '| errors:', JSON.stringify(errs.slice(0,4)));
+await browser.close();

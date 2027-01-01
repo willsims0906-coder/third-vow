@@ -29,6 +29,7 @@
     keys[e.code] = true;
     if (R && R.active){
       if (e.code === 'Space') { e.preventDefault(); tryStrike(); }
+      if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') { e.preventDefault(); dodge(); }
       if (e.code === 'Digit1') useSlot(0);
       if (e.code === 'Digit2') useSlot(1);
       if (e.code === 'Digit3') useSlot(2);
@@ -69,6 +70,13 @@
     if ((R.cd[id]||0) > 0) return;
     R.cd[id] = ABIL[id].cd;
     ABIL[id].fn();
+  }
+
+  function dodge(){
+    if (!R || !R.active || R.dodgeCd > 0) return;
+    R.dodgeCd = 1.1;
+    R.evade = Math.max(R.evade, 0.3);
+    R.p.x = Math.max(50, Math.min(cv.width - 50, R.p.x + 180 * R.p.face));
   }
 
   // ---------- combat ----------
@@ -147,14 +155,14 @@
 
   // ---------- run ----------
   function startArena(){
-    fit();
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     document.getElementById('screen-delve').classList.add('active');
+    fit();
     R = {
       active:true, last: performance.now(), t:0, wave:-1,
       p: { x: cv.width*0.22, hp: P.hp, maxHp: P.maxHp, dmg: P.dmg, face:1 },
       enemies:[], cd:{}, swingHit:0, swingCd:0,
-      attackCd:0, brace:0, stored:0, evade:0, parry:0, ledgerBuff:0, ledgerDebt:0,
+      attackCd:0, dodgeCd:0, brace:0, stored:0, evade:0, parry:0, ledgerBuff:0, ledgerDebt:0,
       craven:0, widow:0, swUsed:false, blanked:null, blankDone:false,
       hurt:0, floater:null, fly:null, swings:[], kills:0
     };
@@ -188,7 +196,8 @@
     edge(7, tryStrike);        // RT / R2 — strike too
     edge(2, () => useSlot(0)); // X / Square — cut 1
     edge(3, () => useSlot(1)); // Y / Triangle — cut 2
-    edge(1, () => useSlot(2)); // B / Circle — cut 3
+    edge(4, () => useSlot(2)); // LB / L1 — cut 3
+    edge(1, dodge);            // B / Circle — dodge
   }
 
   // ---------- update ----------
@@ -209,6 +218,7 @@
 
       // --- timers ---
       if (R.attackCd > 0) R.attackCd -= dt;
+      if (R.dodgeCd > 0) R.dodgeCd -= dt;
       ['brace','evade','parry','ledgerBuff','ledgerDebt','hurt'].forEach(k => { if (R[k] > 0) R[k] -= dt; });
       if (R.ledgerBuff > 0) {} else if (R.ledgerDebt > 0) {} 
       if (R.ledgerBuff <= 0 && R.ledgerDebt <= 0 && R.ledgerWas) { R.ledgerWas=false; R.ledgerDebt = 4; flashText('The Black Ledger calls its debt.', '#ff9a8a'); }
@@ -334,6 +344,9 @@
     bar(22, 22, 260, 16, R.p.hp / R.p.maxHp, R.p.hp/R.p.maxHp > .5 ? '#6ee06a' : '#ff5b4d');
     ctx.fillStyle = '#e8f5d8'; ctx.font = 'bold 15px Georgia, serif'; ctx.textAlign = 'left';
     ctx.fillText(Math.max(0, Math.ceil(R.p.hp)) + ' / ' + R.p.maxHp, 290, 35);
+    ctx.font = '13px Georgia, serif'; ctx.textAlign = 'left';
+    ctx.fillStyle = R.dodgeCd > 0 ? '#7a6a58' : '#9fe8b8';
+    ctx.fillText(R.dodgeCd > 0 ? 'DODGE ' + R.dodgeCd.toFixed(1) + 's' : 'DODGE READY', 22, 60);
 
     // wave label
     ctx.textAlign = 'center'; ctx.fillStyle = '#ffd98f'; ctx.font = 'bold 17px Georgia, serif';
@@ -354,7 +367,7 @@
 
     // hints
     ctx.fillStyle = 'rgba(220,210,180,.55)'; ctx.font = '12px Georgia, serif'; ctx.textAlign = 'left';
-    ctx.fillText('A/D or stick move · SPACE / click / A(Cross) / RT = strike · 1-3 or X·Y·B (□△○) = cuts', 22, H - 16);
+    ctx.fillText('A/D or stick move · SPACE / click / A(Cross) / RT = strike · 1-3 or X·Y·LB = cuts · SHIFT or B(Circle) = dodge', 22, H - 16);
 
     // floater
     if (R.floater){
