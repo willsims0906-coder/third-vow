@@ -114,3 +114,5 @@ button{font-family:inherit;cursor:pointer}
 .ch:hover{background:rgba(70,50,20,.9)}
 .ch small{display:block;color:#a7b795;font-size:12px;margin-top:4px}
 @media(max-width:740px){ .delve-wrap{flex-direction:column} }
+
+#arena{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:3;}

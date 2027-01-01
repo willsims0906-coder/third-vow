@@ -139,7 +139,7 @@ function renderRite(){
   }
 }
 $('#btn-clear').addEventListener('click', () => { chosen = [null,null,null]; renderRite(); });
-$('#btn-delve').addEventListener('click', () => { newRunPlayer(); enc = 0; startEncounter(); });
+$('#btn-delve').addEventListener('click', () => { newRunPlayer(); if (window.startArena) startArena(); else { enc = 0; startEncounter(); } });
 
 // ---------------------------------------------------------------- battle
 function startEncounter(){

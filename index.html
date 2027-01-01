@@ -42,28 +42,7 @@
 
   <!-- DELVE -->
   <section id="screen-delve" class="screen">
-    <div class="bg dark" style="background-image:url('img/bg-town.png')"></div>
-    <div class="vignette"></div>
-    <div class="delve-wrap">
-      <div class="enemy-col">
-        <div class="encounter" id="enc-name">THE HOLLOWED</div>
-        <div class="enemy-art"><img id="enemy-img" src="img/hollowed.png" alt="enemy"/></div>
-        <div class="barrow"><div class="bar"><div id="enemy-hpbar" class="fill"></div></div><span id="enemy-hp"></span></div>
-        <div class="enemy-blurb" id="enemy-blurb"></div>
-      </div>
-      <div class="player-col">
-        <div class="player-row">
-          <img class="portrait" src="img/delver.png" alt="delver"/>
-          <div class="pstats">
-            <div class="pname">YOU · <span id="pvow-name">the Vowbound</span></div>
-            <div class="barrow"><div class="bar"><div id="player-hpbar" class="fill green"></div></div><span id="player-hp"></span></div>
-            <div class="callus" id="callus-line"></div>
-          </div>
-        </div>
-        <div id="actions"></div>
-        <div id="log"></div>
-      </div>
-    </div>
+    <canvas id="arena"></canvas>
   </section>
 
   <!-- VICTORY / NG+ -->
@@ -79,5 +58,6 @@
 
 </main>
 <script src="game.js"></script>
+<script src="arpg.js"></script>
 </body>
 </html>
